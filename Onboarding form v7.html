@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Fund Investor Onboarding</title>
+    <style>
+        :root {
+          /* Primitive Color Tokens */
+          --color-white: rgba(255, 255, 255, 1);
+          --color-black: rgba(0, 0, 0, 1);
+          --color-cream-50: rgba(252, 252, 249, 1);
+          --color-cream-100: rgba(255, 255, 253, 1);
+          --color-gray-200: rgba(245, 245, 245, 1);
+          --color-gray-300: rgba(167, 169, 169, 1);
+          --color-gray-400: rgba(119, 124, 124, 1);
+          --color-slate-500: rgba(98, 108, 113, 1);
+          --color-brown-600: rgba(94, 82, 64, 1);
+          --color-charcoal-700: rgba(31, 33, 33, 1);
+          --color-charcoal-800: rgba(38, 40, 40, 1);
+          --color-slate-900: rgba(19, 52, 59, 1);
+          --color-teal-300: rgba(50, 184, 198, 1);
+          --color-teal-400: rgba(45, 166, 178, 1);
+          --color-teal-500: rgba(33, 128, 141, 1);
+          --color-teal-600: rgba(29, 116, 128, 1);
+          --color-teal-700: rgba(26, 104, 115, 1);
+          --color-teal-800: rgba(41, 150, 161, 1);
+          --color-red-400: rgba(255, 84, 89, 1);
+          --color-red-500: rgba(192, 21, 47, 1);
+          --color-orange-400: rgba(230, 129, 97, 1);
+          --color-orange-500: rgba(168, 75, 47, 1);
+
+          /* RGB versions for opacity control */
+          --color-brown-600-rgb: 94, 82, 64;
+          --color-teal-500-rgb: 33, 128, 141;
+          --color-slate-900-rgb: 19, 52, 59;
+          --color-slate-500-rgb: 98, 108, 113;
+          --color-red-500-rgb: 192, 21, 47;
+          --color-red-400-rgb: 255, 84, 89;
+          --color-orange-500-rgb: 168, 75, 47;
+          --color-orange-400-rgb: 230, 129, 97;
+
+          /* Background color tokens (Light Mode) */
+          --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+          --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+          --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+          --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+          --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+          --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+          --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+          --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+          /* Semantic Color Tokens (Light Mode) */
+          --color-background: var(--color-cream-50);
+          --color-surface: var(--color-cream-100);
+          --color-text: var(--color-slate-900);
+          --color-text-secondary: var(--color-slate-500);
+          --color-primary: var(--color-teal-500);
+          --color-primary-hover: var(--color-teal-600);
+          --color-primary-active: var(--color-teal-700);
+          --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+          --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+          --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+          --color-btn-primary-text: var(--color-cream-50);
+          --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+          --color-error: var(--color-red-500);
+          --color-success: var(--color-teal-500);
+          --color-warning: var(--color-orange-500);
+          --color-info: var(--color-slate-500);
+          --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+          --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+          /* Common style patterns */
+          --focus-ring: 0 0 0 3px var(--color-focus-ring);
+          --focus-outline: 2px solid var(--color-primary);
+          --status-bg-opacity: 0.15;
+          --status-border-opacity: 0.25;
+          --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+          --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+          /* RGB versions for opacity control */
+          --color-success-rgb: 33, 128, 141;
+          --color-error-rgb: 192, 21, 47;
+          --color-warning-rgb: 168, 75, 47;
+          --color-info-rgb: 98, 108, 113;
+
+          /* Typography */
+          --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+            BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+            Monaco, Consolas, monospace;
+          --font-size-xs: 11px;
+          --font-size-sm: 12px;
+          --font-size-base: 14px;
+          --font-size-md: 14px;
+          --font-size-lg: 16px;
+          --font-size-xl: 18px;
+          --font-size-2xl: 20px;
+          --font-size-3xl: 24px;
+          --font-size-4xl: 30px;
+          --font-weight-normal: 400;
+          --font-weight-medium: 500;
+          --font-weight-semibold: 550;
+          --font-weight-bold: 600;
+          --line-height-tight: 1.2;
+          --line-height-normal: 1.5;
+          --letter-spacing-tight: -0.01em;
+
+          /* Spacing */
+          --space-0: 0;
+          --space-1: 1px;
+          --space-2: 2px;
+          --space-4: 4px;
+          --space-6: 6px;
+          --space-8: 8px;
+          --space-10: 10px;
+          --space-12: 12px;
+          --space-16: 16px;
+          --space-20: 20px;
+          --space-24: 24px;
+          --space-32: 32px;
+
+          /* Border Radius */
+          --radius-sm: 6px;
+          --radius-base: 8px;
+          --radius-md: 10px;
+          --radius-lg: 12px;
+          --radius-full: 9999px;
+
+          /* Shadows */
+          --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+          --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+          --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+            0 2px 4px -1px rgba(0, 0, 0, 0.02);
+          --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+            0 4px 6px -2px rgba(0, 0, 0, 0.02);
+          --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+          /* Animation */
+          --duration-fast: 150ms;
+          --duration-normal: 250ms;
+          --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+          /* Layout */
+          --container-sm: 640px;
+          --container-md: 768px;
+          --container-lg: 1024px;
+          --container-xl: 1280px;
+        }
+
+        /* Dark mode colors */
+        [data-color-scheme="dark"] {
+            /* RGB versions for opacity control (dark mode) */
+            --color-gray-400-rgb: 119, 124, 124;
+            --color-teal-300-rgb: 50, 184, 198;
+            --color-gray-300-rgb: 167, 169, 169;
+            --color-gray-200-rgb: 245, 245, 245;
+
+            /* Colorful background palette - Dark Mode */
+            --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+            --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+            --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+            --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+            --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+            --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+            --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+            --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+            
+            /* Semantic Color Tokens (Dark Mode) */
+            --color-background: var(--color-charcoal-700);
+            --color-surface: var(--color-charcoal-800);
+            --color-text: var(--color-gray-200);
+            --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+            --color-primary: var(--color-teal-300);
+            --color-primary-hover: var(--color-teal-400);
+            --color-primary-active: var(--color-teal-800);
+            --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+            --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+            --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+            --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+            --color-error: var(--color-red-400);
+            --color-success: var(--color-teal-300);
+            --color-warning: var(--color-orange-400);
+            --color-info: var(--color-gray-300);
+            --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+            --color-btn-primary-text: var(--color-slate-900);
+            --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+            --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+            --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+            --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+            --color-select-caret: var(--select-caret-dark);
+
+            /* RGB versions for dark mode */
+            --color-success-rgb: var(--color-teal-300-rgb);
+            --color-error-rgb: var(--color-red-400-rgb);
+            --color-warning-rgb: var(--color-orange-400-rgb);
+            --color-info-rgb: var(--color-gray-300-rgb);
+        }
+
+        [data-color-scheme="light"] {
+            /* RGB versions for opacity control (light mode) */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            
+            /* Semantic Color Tokens (Light Mode) */
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-select-caret: var(--select-caret-light);
+
+            /* RGB versions for light mode */
+            --color-success-rgb: var(--color-teal-500-rgb);
+            --color-error-rgb: var(--color-red-500-rgb);
+            --color-warning-rgb: var(--color-orange-500-rgb);
+            --color-info-rgb: var(--color-slate-500-rgb);
+        }
+
+        /* Base styles */
+        html {
+          font-size: var(--font-size-base);
+          font-family: var(--font-family-base);
+          line-height: var(--line-height-normal);
+          color: var(--color-text);
+          background-color: var(--color-background);
+          -webkit-font-smoothing: antialiased;
+          box-sizing: border-box;
+          transition: background-color var(--duration-normal), color var(--duration-normal);
+        }
+
+        body {
+          margin: 0;
+          padding: var(--space-16);
+        }
+
+        *,
+        *::before,
+        *::after {
+          box-sizing: inherit;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+          margin: 0;
+          font-weight: var(--font-weight-semibold);
+          line-height: var(--line-height-tight);
+          color: var(--color-text);
+          letter-spacing: var(--letter-spacing-tight);
+        }
+
+        h1 { font-size: var(--font-size-4xl); }
+        h2 { font-size: var(--font-size-3xl); }
+        h3 { font-size: var(--font-size-2xl); }
+        h4 { font-size: var(--font-size-xl); }
+        h5 { font-size: var(--font-size-lg); }
+        h6 { font-size: var(--font-size-md); }
+
+        p { margin: 0 0 var(--space-16) 0; }
+
+        a {
+          color: var(--color-primary);
+          text-decoration: none;
+          transition: color var(--duration-fast) var(--ease-standard);
+        }
+
+        a:hover { color: var(--color-primary-hover); }
+
+        /* Buttons */
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: var(--space-8) var(--space-16);
+          border-radius: var(--radius-base);
+          font-size: var(--font-size-base);
+          font-weight: 500;
+          line-height: 1.5;
+          cursor: pointer;
+          transition: all var(--duration-normal) var(--ease-standard);
+          border: none;
+          text-decoration: none;
+          position: relative;
+        }
+
+        .btn:focus-visible {
+          outline: none;
+          box-shadow: var(--focus-ring);
+        }
+
+        .btn--primary {
+          background: var(--color-primary);
+          color: var(--color-btn-primary-text);
+        }
+
+        .btn--primary:hover { background: var(--color-primary-hover); }
+        .btn--primary:active { background: var(--color-primary-active); }
+
+        .btn--secondary {
+          background: var(--color-secondary);
+          color: var(--color-text);
+        }
+
+        .btn--secondary:hover { background: var(--color-secondary-hover); }
+        .btn--secondary:active { background: var(--color-secondary-active); }
+        
+        .btn:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        /* Form elements */
+        .form-control {
+          display: block;
+          width: 100%;
+          padding: var(--space-8) var(--space-12);
+          font-size: var(--font-size-md);
+          line-height: 1.5;
+          color: var(--color-text);
+          background-color: var(--color-surface);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-base);
+          transition: border-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard);
+        }
+
+        select.form-control {
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          background-image: var(--color-select-caret);
+          background-repeat: no-repeat;
+          background-position: right var(--space-12) center;
+          background-size: 16px;
+          padding-right: var(--space-32);
+        }
+
+        .form-control:focus {
+          border-color: var(--color-primary);
+          outline: var(--focus-outline);
+        }
+
+        .form-label {
+          display: block;
+          margin-bottom: var(--space-8);
+          font-weight: var(--font-weight-medium);
+          font-size: var(--font-size-sm);
+        }
+
+        .form-group {
+          margin-bottom: var(--space-16);
+          position: relative;
+        }
+        
+        .mobile-input-group {
+            display: flex;
+        }
+
+        .mobile-input-group .country-code {
+            flex: 0 0 120px;
+            border-right: none;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .mobile-input-group .mobile-number {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        /* Container layout */
+        .container {
+          width: 100%;
+          max-width: var(--container-lg);
+          margin-right: auto;
+          margin-left: auto;
+          padding-right: var(--space-16);
+          padding-left: var(--space-16);
+        }
+
+        .hidden { display: none; }
+
+        /* Header */
+        .header {
+          text-align: center;
+          margin-bottom: var(--space-32);
+          padding: var(--space-24) 0;
+          border-bottom: 1px solid var(--color-border);
+          position: relative;
+        }
+
+        .header h1 {
+          color: var(--color-primary);
+          margin-bottom: var(--space-16);
+        }
+        
+        .theme-switcher {
+            position: absolute;
+            top: var(--space-24);
+            right: var(--space-24);
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-secondary-active);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--color-primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+          max-width: 600px;
+          margin: 0 auto;
+        }
+
+        .progress-bar {
+          width: 100%;
+          height: 8px;
+          background-color: var(--color-secondary);
+          border-radius: var(--radius-full);
+          overflow: hidden;
+          margin-bottom: var(--space-8);
+        }
+
+        .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+          width: 0%;
+          transition: width var(--duration-normal) var(--ease-standard);
+        }
+
+        .progress-text {
+          font-size: var(--font-size-sm);
+          color: var(--color-text-secondary);
+          font-weight: var(--font-weight-medium);
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+          display: flex;
+          gap: var(--space-4);
+          margin-bottom: var(--space-32);
+          padding: 0 var(--space-16);
+          overflow-x: auto;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        .tab-navigation::-webkit-scrollbar { display: none; }
+
+        .tab-button {
+          display: flex;
+          align-items: center;
+          gap: var(--space-8);
+          padding: var(--space-12) var(--space-16);
+          background: var(--color-surface);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          cursor: pointer;
+          transition: all var(--duration-fast) var(--ease-standard);
+          min-width: fit-content;
+          font-size: var(--font-size-sm);
+          color: var(--color-text-secondary);
+        }
+
+        .tab-button:hover {
+          background: var(--color-secondary-hover);
+          border-color: var(--color-primary);
+        }
+
+        .tab-button.active {
+          background: var(--color-primary);
+          border-color: var(--color-primary);
+          color: var(--color-btn-primary-text);
+        }
+
+        .tab-button.completed {
+          background: var(--color-success);
+          border-color: var(--color-success);
+          color: var(--color-btn-primary-text);
+        }
+
+        .tab-number {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 24px;
+          height: 24px;
+          background: rgba(var(--color-text-rgb, 0,0,0), 0.1);
+          border-radius: var(--radius-full);
+          font-weight: var(--font-weight-bold);
+          font-size: var(--font-size-xs);
+        }
+        
+        [data-color-scheme="dark"] .tab-number {
+            background: rgba(var(--color-white-rgb, 255,255,255), 0.2);
+        }
+
+
+        .tab-button.active .tab-number { background: rgba(255, 255, 255, 0.3); }
+        .tab-title { font-weight: var(--font-weight-medium); white-space: nowrap; }
+        .tab-status { font-size: var(--font-size-lg); opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
+        .tab-button.completed .tab-status { opacity: 1; }
+        .tab-button.completed .tab-status::after { content: "✓"; color: inherit; }
+
+        /* Form Styles */
+        .onboarding-form {
+          max-width: 1000px;
+          margin: 0 auto;
+          background: var(--color-surface);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-md);
+          overflow: hidden;
+        }
+
+        .tab-content {
+          display: none;
+          padding: var(--space-32);
+          min-height: 400px;
+        }
+
+        .tab-content.active { display: block; }
+
+        .section-header {
+          text-align: center;
+          margin-bottom: var(--space-32);
+        }
+
+        .section-header h2 { color: var(--color-text); margin-bottom: var(--space-8); }
+        .section-header p { color: var(--color-text-secondary); font-size: var(--font-size-md); }
+
+        .form-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: var(--space-20);
+          margin-bottom: var(--space-24);
+        }
+
+        .form-group.full-width { grid-column: 1 / -1; }
+        
+        .form-group.field-group {
+            display: flex;
+            gap: var(--space-16);
+        }
+        .form-group.field-group > div {
+            flex: 1;
+        }
+
+        .address-section h3, .nominee-address h3, .joint-holder-address h3 {
+          margin: var(--space-32) 0 var(--space-20) 0;
+          color: var(--color-text);
+          font-size: var(--font-size-xl);
+          border-bottom: 2px solid var(--color-primary);
+          padding-bottom: var(--space-8);
+        }
+
+        .required { color: var(--color-error); }
+
+        .form-control.invalid {
+          border-color: var(--color-error);
+          background: var(--color-bg-4);
+        }
+
+        .error-message {
+          color: var(--color-error);
+          font-size: var(--font-size-sm);
+          margin-top: var(--space-4);
+          min-height: 20px;
+          display: flex;
+          align-items: center;
+          gap: var(--space-4);
+        }
+
+        .error-message:not(:empty)::before {
+          content: "⚠️";
+          font-size: var(--font-size-xs);
+        }
+
+        /* File Upload */
+        .file-upload-area {
+          position: relative;
+          border: 2px dashed var(--color-border);
+          border-radius: var(--radius-lg);
+          padding: var(--space-32);
+          text-align: center;
+          transition: all var(--duration-fast) var(--ease-standard);
+          background: var(--color-bg-1);
+          cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+          border-color: var(--color-primary);
+          background: var(--color-bg-3);
+        }
+
+        .file-upload-area.dragover {
+          border-color: var(--color-primary);
+          background: var(--color-bg-2);
+          transform: scale(1.02);
+        }
+
+        .file-input {
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+          cursor: pointer;
+        }
+
+        .file-upload-content { pointer-events: none; }
+        .file-upload-icon { font-size: 48px; margin-bottom: var(--space-16); }
+
+        .file-preview {
+          margin-top: var(--space-16);
+          padding: var(--space-16);
+          background: var(--color-surface);
+          border-radius: var(--radius-base);
+          border: 1px solid var(--color-success);
+        }
+
+        .file-preview img {
+          max-width: 200px;
+          max-height: 200px;
+          border-radius: var(--radius-base);
+        }
+
+        /* Radio and Checkbox */
+        .radio-group, .checkbox-group {
+          display: flex;
+          gap: var(--space-20);
+          flex-wrap: wrap;
+        }
+
+        .radio-label, .checkbox-label {
+          display: flex;
+          align-items: center;
+          gap: var(--space-8);
+          cursor: pointer;
+          font-size: var(--font-size-md);
+          color: var(--color-text);
+        }
+
+        .radio-label input[type="radio"], .checkbox-label input[type="checkbox"] { display: none; }
+
+        .radio-custom, .checkbox-custom {
+          width: 18px;
+          height: 18px;
+          border: 2px solid var(--color-border);
+          border-radius: var(--radius-full);
+          position: relative;
+          transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .checkbox-custom { border-radius: var(--radius-sm); }
+
+        .radio-label input[type="radio"]:checked + .radio-custom,
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+          border-color: var(--color-primary);
+          background: var(--color-primary);
+        }
+
+        .radio-label input[type="radio"]:checked + .radio-custom::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 8px;
+          height: 8px;
+          background: var(--color-btn-primary-text);
+          border-radius: var(--radius-full);
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkbox-custom::after {
+          content: "✓";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          color: var(--color-btn-primary-text);
+          font-size: var(--font-size-xs);
+          font-weight: var(--font-weight-bold);
+        }
+
+        /* Form Actions */
+        .form-actions {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-12);
+          padding: var(--space-24) var(--space-32);
+          background: var(--color-bg-1);
+          border-top: 1px solid var(--color-border);
+        }
+        
+        #form-actions-error {
+            color: var(--color-error);
+            font-weight: var(--font-weight-medium);
+            text-align: center;
+        }
+
+        .form-actions-buttons {
+          display: flex;
+          width: 100%;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .form-actions .btn { min-width: 120px; }
+
+        /* Form Summary */
+        .form-summary {
+          margin-top: var(--space-32);
+          padding: var(--space-24);
+          background: var(--color-bg-2);
+          border-radius: var(--radius-lg);
+          border: 1px solid var(--color-border);
+        }
+
+        .form-summary h3 { color: var(--color-text); margin-bottom: var(--space-16); }
+
+        .summary-content {
+          background: var(--color-surface);
+          padding: var(--space-20);
+          border-radius: var(--radius-base);
+          max-height: 300px;
+          overflow-y: auto;
+        }
+
+        .summary-section {
+          margin-bottom: var(--space-16);
+          padding-bottom: var(--space-16);
+          border-bottom: 1px solid var(--color-border);
+        }
+
+        .summary-section:last-child { border-bottom: none; margin-bottom: 0; }
+        .summary-section h4 { color: var(--color-primary); margin-bottom: var(--space-8); font-size: var(--font-size-md); }
+
+        .summary-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: var(--space-4) 0;
+          font-size: var(--font-size-sm);
+        }
+
+        .summary-label { font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+        .summary-value { color: var(--color-text); text-align: right; max-width: 60%; word-break: break-word; }
+
+        /* Modal */
+        .modal {
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          backdrop-filter: blur(4px);
+        }
+
+        .modal.hidden { display: none; }
+
+        .modal-content {
+          background: var(--color-surface);
+          border-radius: var(--radius-lg);
+          box-shadow: var(--shadow-lg);
+          max-width: 500px;
+          width: 90%;
+          max-height: 90vh;
+          overflow: auto;
+        }
+
+        .modal-header {
+          padding: var(--space-24);
+          border-bottom: 1px solid var(--color-border);
+          text-align: center;
+        }
+
+        .modal-header h2 { color: var(--color-success); margin: 0; }
+        .modal-body { padding: var(--space-32); text-align: center; }
+        .success-icon { font-size: 64px; margin-bottom: var(--space-16); }
+
+        .modal-footer {
+          padding: var(--space-24);
+          border-top: 1px solid var(--color-border);
+          display: flex;
+          justify-content: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+          body { padding: 0; }
+          .container { padding: var(--space-8); }
+          .tab-navigation { padding: 0 var(--space-8); }
+          .tab-button { padding: var(--space-8) var(--space-12); gap: var(--space-4); }
+          .tab-title { display: none; }
+          .tab-number { width: 20px; height: 20px; }
+          .tab-content { padding: var(--space-20); }
+          .form-grid { grid-template-columns: 1fr; gap: var(--space-16); }
+          .form-actions-buttons { flex-direction: column; gap: var(--space-12); }
+          .form-actions .btn { width: 100%; }
+          .radio-group, .checkbox-group { flex-direction: column; gap: var(--space-12); }
+          .summary-item { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+          .summary-value { max-width: 100%; text-align: left; }
+          .theme-switcher { top: var(--space-16); right: var(--space-16); }
+          .form-group.field-group { flex-direction: column; gap: var(--space-16); }
+        }
+
+        /* Loading Spinner */
+        .btn.loading::after {
+          content: "";
+          position: absolute;
+          width: 16px;
+          height: 16px;
+          margin: auto;
+          border: 2px solid transparent;
+          border-top-color: currentColor;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Mutual Fund Investor Onboarding</h1>
+            <div class="theme-switcher" id="themeSwitcher">
+                <span id="theme-icon-light">☀️</span>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggleCheckbox">
+                    <span class="slider"></span>
+                </label>
+                 <span id="theme-icon-dark">🌙</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">Step 1 of 6 - 0% Complete</span>
+            </div>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="personal-details" id="tab-personal">
+                <span class="tab-number">1</span>
+                <span class="tab-title">Personal Details</span>
+                <span class="tab-status" id="status-personal"></span>
+            </button>
+            <button class="tab-button" data-tab="bank-details" id="tab-bank">
+                <span class="tab-number">2</span>
+                <span class="tab-title">Bank Details</span>
+                <span class="tab-status" id="status-bank"></span>
+            </button>
+            <button class="tab-button" data-tab="fatca-kyc" id="tab-fatca">
+                <span class="tab-number">3</span>
+                <span class="tab-title">FATCA/KYC</span>
+                <span class="tab-status" id="status-fatca"></span>
+            </button>
+            <button class="tab-button" data-tab="nominee-details" id="tab-nominee">
+                <span class="tab-number">4</span>
+                <span class="tab-title">Nominee Details</span>
+                <span class="tab-status" id="status-nominee"></span>
+            </button>
+            <button class="tab-button" data-tab="joint-holder" id="tab-joint" style="display: none;">
+                <span class="tab-number">5</span>
+                <span class="tab-title">Joint Holder</span>
+                <span class="tab-status" id="status-joint"></span>
+            </button>
+            <button class="tab-button" data-tab="payment-details" id="tab-payment">
+                <span class="tab-number">6</span>
+                <span class="tab-title">Payment Details</span>
+                <span class="tab-status" id="status-payment"></span>
+            </button>
+        </nav>
+
+        <form class="onboarding-form" id="onboardingForm">
+            <!-- Personal Details Tab -->
+            <div class="tab-content active" id="personal-details">
+                <div class="section-header">
+                    <h2>Personal Details</h2>
+                    <p>Please provide your personal information as per official documents</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Investor Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="investorName" placeholder="As per PAN Card" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mother's Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="mothersName" placeholder="Mother's full name" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth <span class="required">*</span></label>
+                        <input type="date" class="form-control" name="dateOfBirth" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gender <span class="required">*</span></label>
+                        <select class="form-control" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Others">Others</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">PAN Number <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="panNumber" placeholder="ABCDE1234F" maxlength="10" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Aadhaar Number <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="aadhaarNumber" placeholder="XXXX XXXX XXXX" maxlength="14" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Place of Birth <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="placeOfBirth" placeholder="City, State" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Wedding Date</label>
+                        <input type="date" class="form-control" name="weddingDate">
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group field-group full-width">
+                        <div>
+                            <label class="form-label">Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" name="email" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div>
+                            <label class="form-label">Email Belongs To <span class="required">*</span></label>
+                            <select class="form-control" name="emailBelongsTo" required>
+                                <option value="">Select</option>
+                                <option value="Self">Self</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                     <div class="form-group field-group full-width">
+                        <div>
+                            <label class="form-label">Mobile Number <span class="required">*</span></label>
+                            <div class="mobile-input-group">
+                                <select class="form-control country-code" name="mobileCountryCode"></select>
+                                <input type="tel" class="form-control mobile-number" name="mobile" placeholder="XXXXXXXXXX" required>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        <div>
+                            <label class="form-label">Mobile Belongs To <span class="required">*</span></label>
+                            <select class="form-control" name="mobileBelongsTo" required>
+                                <option value="">Select</option>
+                                <option value="Self">Self</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tax Status <span class="required">*</span></label>
+                        <select class="form-control" name="taxStatus" required>
+                            <option value="">Select</option>
+                            <option value="Individual">Individual</option>
+                            <option value="HUF">HUF</option>
+                            <option value="Trust">Trust</option>
+                            <option value="Company">Company</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mode of Holding <span class="required">*</span></label>
+                        <select class="form-control" name="modeOfHolding" required>
+                            <option value="">Select</option>
+                            <option value="Single">Single</option>
+                            <option value="Joint">Joint</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+                
+                <div class="address-section">
+                    <h3>Address Details</h3>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Address Line 1 <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="address1" placeholder="Address Line 1" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Address Line 2</label>
+                            <input type="text" class="form-control" name="address2" placeholder="Address Line 2">
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Address Line 3</label>
+                            <input type="text" class="form-control" name="address3" placeholder="Address Line 3">
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="city" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State <span class="required">*</span></label>
+                            <select class="form-control" name="state" required>
+                                <option value="">Select State</option>
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                <option value="Assam">Assam</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="Chhattisgarh">Chhattisgarh</option>
+                                <option value="Goa">Goa</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Haryana">Haryana</option>
+                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                <option value="Jharkhand">Jharkhand</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Manipur">Manipur</option>
+                                <option value="Meghalaya">Meghalaya</option>
+                                <option value="Mizoram">Mizoram</option>
+                                <option value="Nagaland">Nagaland</option>
+                                <option value="Odisha">Odisha</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Sikkim">Sikkim</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Tripura">Tripura</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Uttarakhand">Uttarakhand</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                <option value="Ladakh">Ladakh</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="pincode" placeholder="000000" maxlength="6" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Country <span class="required">*</span></label>
+                            <select class="form-control" name="country" required>
+                                <option value="India" selected>India</option>
+                                <option value="USA">USA</option>
+                                <option value="UK">UK</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank Details Tab -->
+            <div class="tab-content" id="bank-details">
+                <div class="section-header">
+                    <h2>Bank Details</h2>
+                    <p>Please provide your bank account information for transactions</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Bank Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="bankName" placeholder="Bank Name" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account Number <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="accountNumber" placeholder="Account Number" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">IFSC Code <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="ifscCode" placeholder="IFSC Code" maxlength="11" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">MICR Code <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="micrCode" placeholder="MICR Code" maxlength="9" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Cancelled Cheque <span class="required">*</span></label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <input type="file" class="form-control file-input" name="cancelledCheque" accept="image/*,.pdf" required id="fileInput">
+                            <div class="file-upload-content">
+                                <div class="file-upload-icon">📁</div>
+                                <p>Drag and drop your cancelled cheque here or click to browse</p>
+                                <small>Supports: JPG, PNG, PDF (Max 5MB)</small>
+                            </div>
+                            <div class="file-preview" id="filePreview" style="display: none;"></div>
+                        </div>
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FATCA/KYC Details Tab -->
+            <div class="tab-content" id="fatca-kyc">
+                <div class="section-header">
+                    <h2>FATCA/CRS/Additional KYC Details</h2>
+                    <p>Please provide additional KYC information as per regulatory requirements</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Occupation <span class="required">*</span></label>
+                        <select class="form-control" name="occupation" required>
+                            <option value="">Select Occupation</option>
+                            <option value="Private Service">Private Service</option>
+                            <option value="Government Service">Government Service</option>
+                            <option value="Business">Business</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Retired">Retired</option>
+                            <option value="Housewife">Housewife</option>
+                            <option value="Student">Student</option>
+                            <option value="Others">Others</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Source of Income <span class="required">*</span></label>
+                        <select class="form-control" name="sourceOfIncome" required>
+                            <option value="">Select Source</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Business">Business</option>
+                            <option value="Investment">Investment</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Others">Others</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gross Annual Income <span class="required">*</span></label>
+                        <select class="form-control" name="grossAnnualIncome" required>
+                            <option value="">Select Income Range</option>
+                            <option value="Below 1 Lac">Below 1 Lac</option>
+                            <option value="1-5 Lacs">1-5 Lacs</option>
+                            <option value="5-10 Lacs">5-10 Lacs</option>
+                            <option value="10-25 Lacs">10-25 Lacs</option>
+                            <option value="25 Lacs-1 Crore">25 Lacs-1 Crore</option>
+                            <option value="Above 1 Crore">Above 1 Crore</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Net Worth</label>
+                        <input type="number" class="form-control" name="netWorth" placeholder="Net Worth in INR">
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Net Worth Date</label>
+                        <input type="date" class="form-control" name="netWorthDate">
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Politically Exposed Person (PEP) Status <span class="required">*</span></label>
+                        <select class="form-control" name="selectPep" required>
+                            <option value="">Select PEP Status</option>
+                            <option value="Not a PEP">Not a PEP</option>
+                            <option value="PEP">PEP</option>
+                            <option value="Related to PEP">Related to PEP</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address Type <span class="required">*</span></label>
+                        <select class="form-control" name="addressType" required>
+                            <option value="">Select Address Type</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Registered Office">Registered Office</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Country of Birth <span class="required">*</span></label>
+                        <select class="form-control" name="countryOfBirth" required>
+                            <option value="">Select Country</option>
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                            <option value="UK">UK</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Others">Others</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Place of Birth <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="placeOfBirthKyc" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Are you a tax resident of any other country? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="taxResidentOtherCountry" value="Yes" required>
+                                <span class="radio-custom"></span>
+                                Yes
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="taxResidentOtherCountry" value="No" required>
+                                <span class="radio-custom"></span>
+                                No
+                            </label>
+                        </div>
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nominee Details Tab -->
+            <div class="tab-content" id="nominee-details">
+                <div class="section-header">
+                    <h2>Nominee Details</h2>
+                    <p>Please provide nominee information (recommended for account safety)</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="addNominee" checked>
+                        <span class="checkbox-custom"></span>
+                        I wish to add a nominee
+                    </label>
+                </div>
+
+                <div class="nominee-fields" id="nomineeFields">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nominee Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="nomineeFullName" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nominee Date of Birth <span class="required">*</span></label>
+                            <input type="date" class="form-control" name="nomineeDob" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nominee PAN <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="nomineePan" placeholder="ABCDE1234F" maxlength="10" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nominee Aadhaar <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="nomineeAadhaar" placeholder="XXXX XXXX XXXX" maxlength="14" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Relationship with Investor <span class="required">*</span></label>
+                            <select class="form-control" name="relationshipWithInvestor" required>
+                                <option value="">Select Relationship</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Son">Son</option>
+                                <option value="Daughter">Daughter</option>
+                                <option value="Brother">Brother</option>
+                                <option value="Sister">Sister</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group field-group full-width">
+                            <div>
+                                <label class="form-label">Nominee Mobile <span class="required">*</span></label>
+                                 <div class="mobile-input-group">
+                                    <select class="form-control country-code" name="nomineeMobileCountryCode"></select>
+                                    <input type="tel" class="form-control mobile-number" name="nomineeMobile" placeholder="XXXXXXXXXX" required>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            <div>
+                                <label class="form-label">Nominee Email <span class="required">*</span></label>
+                                <input type="email" class="form-control" name="nomineeEmail" required>
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="nomineeAddressSame" checked>
+                            <span class="checkbox-custom"></span>
+                            Same as Investor Address
+                        </label>
+                    </div>
+
+                    <div class="nominee-address" id="nomineeAddress" style="display: none;">
+                        <h3>Nominee Address</h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label">Address Line 1 <span class="required">*</span></label>
+                                <input type="text" class="form-control" name="nomineeAddress1" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Address Line 2</label>
+                                <input type="text" class="form-control" name="nomineeAddress2">
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City <span class="required">*</span></label>
+                                <input type="text" class="form-control" name="nomineeCity" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">State <span class="required">*</span></label>
+                                <select class="form-control" name="nomineeState" required>
+                                    <option value="">Select State</option>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Pincode <span class="required">*</span></label>
+                                <input type="text" class="form-control" name="nomineePincode" placeholder="000000" maxlength="6" required>
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Joint Holder Details Tab -->
+            <div class="tab-content" id="joint-holder">
+                <div class="section-header">
+                    <h2>Joint Holder Details</h2>
+                    <p>Please provide information about the joint holder</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Joint Holder Full Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="jointHolderName" required>
+                        <div class="error-message"></div>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label">Mother's Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="jointHolderMothersName" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Joint Holder PAN <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="jointHolderPan" placeholder="ABCDE1234F" maxlength="10" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Joint Holder Aadhaar <span class="required">*</span></label>
+                        <input type="text" class="form-control" name="jointHolderAadhaar" placeholder="XXXX XXXX XXXX" maxlength="14" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Joint Holder Date of Birth <span class="required">*</span></label>
+                        <input type="date" class="form-control" name="jointHolderDob" required>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Relationship with Primary Holder <span class="required">*</span></label>
+                        <select class="form-control" name="jointHolderRelationship" required>
+                             <option value="">Select Relationship</option>
+                             <option value="Spouse">Spouse</option>
+                             <option value="Father">Father</option>
+                             <option value="Mother">Mother</option>
+                             <option value="Son">Son</option>
+                             <option value="Daughter">Daughter</option>
+                             <option value="Others">Others</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group field-group full-width">
+                        <div>
+                            <label class="form-label">Joint Holder Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" name="jointHolderEmail" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div>
+                            <label class="form-label">Email Belongs To <span class="required">*</span></label>
+                            <select class="form-control" name="jointHolderEmailBelongsTo" required>
+                                <option value="">Select</option>
+                                <option value="Self">Self</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                     <div class="form-group field-group full-width">
+                        <div>
+                            <label class="form-label">Joint Holder Mobile <span class="required">*</span></label>
+                            <div class="mobile-input-group">
+                                <select class="form-control country-code" name="jointHolderMobileCountryCode"></select>
+                                <input type="tel" class="form-control mobile-number" name="jointHolderMobile" placeholder="XXXXXXXXXX" required>
+                            </div>
+                            <div class="error-message"></div>
+                        </div>
+                        <div>
+                            <label class="form-label">Mobile Belongs To <span class="required">*</span></label>
+                            <select class="form-control" name="jointHolderMobileBelongsTo" required>
+                                <option value="">Select</option>
+                                <option value="Self">Self</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tax Status <span class="required">*</span></label>
+                        <select class="form-control" name="jointHolderTaxStatus" required>
+                            <option value="">Select</option>
+                            <option value="Individual">Individual</option>
+                            <option value="HUF">HUF</option>
+                            <option value="Trust">Trust</option>
+                            <option value="Company">Company</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+                 <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="jointHolderAddressSame" checked>
+                        <span class="checkbox-custom"></span>
+                        Same as Investor Address
+                    </label>
+                </div>
+                <div class="joint-holder-address" id="jointHolderAddress" style="display: none;">
+                    <h3>Joint Holder Address</h3>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">Address Line 1 <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="jointHolderAddress1" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Address Line 2</label>
+                            <input type="text" class="form-control" name="jointHolderAddress2">
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="jointHolderCity" required>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State <span class="required">*</span></label>
+                            <select class="form-control" name="jointHolderState" required>
+                                <option value="">Select State</option>
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div class="error-message"></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="jointHolderPincode" placeholder="000000" maxlength="6" required>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Details Tab -->
+            <div class="tab-content" id="payment-details">
+                <div class="section-header">
+                    <h2>Payment Details</h2>
+                    <p>Please select your payment preferences</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Payment Mode <span class="required">*</span></label>
+                        <select class="form-control" name="paymentMode" required>
+                            <option value="">Select Payment Mode</option>
+                            <option value="Net Banking">Net Banking</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Cheque">Cheque</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">SIP Preference</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="sipPreference" value="Monthly">
+                                <span class="radio-custom"></span>
+                                Monthly
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="sipPreference" value="Quarterly">
+                                <span class="radio-custom"></span>
+                                Quarterly
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="sipPreference" value="No SIP">
+                                <span class="radio-custom"></span>
+                                No SIP
+                            </label>
+                        </div>
+                         <div class="checkbox-group" style="margin-top: 1rem;">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="topUpSip">
+                                <span class="checkbox-custom"></span>
+                                I'm interested in a Top-Up SIP
+                            </label>
+                        </div>
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+
+                <div class="form-summary" id="formSummary">
+                    <h3>Form Summary</h3>
+                    <p>Please review your information before submitting:</p>
+                    <div class="summary-content" id="summaryContent"></div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                 <div id="form-actions-error"></div>
+                <div class="form-actions-buttons">
+                    <button type="button" class="btn btn--secondary" id="prevBtn" style="display: none;">Previous</button>
+                    <button type="button" class="btn btn--primary" id="nextBtn">Next</button>
+                    <button type="submit" class="btn btn--primary" id="submitBtn" style="display: none;">Submit Application</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Success Modal -->
+        <div class="modal hidden" id="successModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Application Submitted Successfully!</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="success-icon">✅</div>
+                    <p>Your mutual fund investor onboarding application has been submitted successfully.</p>
+                    <p><strong>Reference Number:</strong> <span id="referenceNumber"></span></p>
+                    <p>The data has been saved to your Google Sheet.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--primary" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEV TOOLS -->
+    <div id="dev-tools" style="position: fixed; bottom: 10px; right: 10px; background: var(--color-surface); padding: 8px; border-radius: 8px; box-shadow: var(--shadow-lg); z-index: 9999; display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 12px; color: var(--color-text-secondary);">Dev:</span>
+        <button type="button" class="btn btn--secondary" id="fillDataBtn" style="padding: 4px 8px; font-size: 12px;">Fill Form</button>
+    </div>
+    <!-- END DEV TOOLS -->
+
+    <script>
+        // Mutual Fund Investor Onboarding Application JavaScript
+
+        class OnboardingApp {
+            constructor() {
+                this.currentTab = 0;
+                this.tabs = ['personal-details', 'bank-details', 'fatca-kyc', 'nominee-details', 'payment-details'];
+                this.formData = {};
+                this.isJointHolding = false;
+                // --- MODIFIED ---
+                // This now points to your Google Cloud Function.
+                // IMPORTANT: Replace this with your actual Cloud Function URL.
+                this.backendUrl = 'https://investor-form-handler-179051848068.europe-west1.run.app'; 
+                
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.populateCountryCodes();
+                this.updateProgress();
+                this.setupFileUpload();
+                this.setupConditionalLogic();
+                this.setupThemeToggle();
+                this.updateTabNumbers();
+                this.updateProgressDisplay();
+            }
+
+            setupEventListeners() {
+                document.querySelectorAll('.tab-button').forEach((btn) => {
+                    btn.addEventListener('click', (e) => {
+                        const tabId = e.currentTarget.dataset.tab;
+                        const tabIndex = this.tabs.indexOf(tabId);
+                        if(tabIndex > -1) this.switchTab(tabIndex);
+                    });
+                });
+
+                document.getElementById('prevBtn')?.addEventListener('click', () => this.previousTab());
+                document.getElementById('nextBtn')?.addEventListener('click', () => this.nextTab());
+                document.getElementById('onboardingForm')?.addEventListener('submit', (e) => this.submitForm(e));
+
+                document.querySelectorAll('input, select, textarea').forEach(element => {
+                    element.addEventListener('blur', () => this.validateField(element));
+                    element.addEventListener('input', () => this.clearFieldError(element));
+                    element.addEventListener('change', () => this.validateField(element));
+                });
+
+                document.getElementById('fillDataBtn')?.addEventListener('click', () => this.fillWithDummyData());
+            }
+            
+            setupThemeToggle() {
+                const toggle = document.getElementById('themeToggleCheckbox');
+                const htmlEl = document.documentElement;
+                
+                const setTheme = (isDark) => {
+                     if (isDark) {
+                        htmlEl.setAttribute('data-color-scheme', 'dark');
+                        toggle.checked = true;
+                    } else {
+                        htmlEl.setAttribute('data-color-scheme', 'light');
+                        toggle.checked = false;
+                    }
+                }
+
+                toggle.addEventListener('change', (e) => {
+                   setTheme(e.target.checked);
+                });
+                
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                setTheme(prefersDark);
+            }
+
+            populateCountryCodes() {
+                const countryCodes = [
+                    { name: 'India', code: '+91' }, { name: 'USA', code: '+1' }, { name: 'UK', code: '+44' }, { name: 'Australia', code: '+61' }, { name: 'Canada', code: '+1' },
+                    { name: 'Afghanistan', code: '+93' }, { name: 'Albania', code: '+355' }, { name: 'Algeria', code: '+213' }, { name: 'Andorra', code: '+376' },
+                    { name: 'Angola', code: '+244' }, { name: 'Argentina', code: '+54' }, { name: 'Armenia', code: '+374' }, { name: 'Austria', code: '+43' },
+                    { name: 'Azerbaijan', code: '+994' }, { name: 'Bahamas', code: '+1-242' }, { name: 'Bahrain', code: '+973' }, { name: 'Bangladesh', code: '+880' },
+                    { name: 'Belarus', code: '+375' }, { name: 'Belgium', code: '+32' }, { name: 'Belize', code: '+501' }, { name: 'Benin', code: '+229' },
+                    { name: 'Bhutan', code: '+975' }, { name: 'Bolivia', code: '+591' }, { name: 'Bosnia and Herzegovina', code: '+387' }, { name: 'Botswana', code: '+267' },
+                    { name: 'Brazil', code: '+55' }, { name: 'Brunei', code: '+673' }, { name: 'Bulgaria', code: '+359' }, { name: 'Burkina Faso', code: '+226' },
+                    { name: 'Cambodia', code: '+855' }, { name: 'Cameroon', code: '+237' }, { name: 'Chile', code: '+56' }, { name: 'China', code: '+86' },
+                    { name: 'Colombia', code: '+57' }, { name: 'Congo', code: '+242' }, { name: 'Costa Rica', code: '+506' }, { name: 'Croatia', code: '+385' },
+                    { name: 'Cuba', code: '+53' }, { name: 'Cyprus', code: '+357' }, { name: 'Czech Republic', code: '+420' }, { name: 'Denmark', code: '+45' },
+                    { name: 'Ecuador', code: '+593' }, { name: 'Egypt', code: '+20' }, { name: 'Estonia', code: '+372' }, { name: 'Ethiopia', code: '+251' },
+                    { name: 'Fiji', code: '+679' }, { name: 'Finland', code: '+358' }, { name: 'France', code: '+33' }, { name: 'Georgia', code: '+995' },
+                    { name: 'Germany', code: '+49' }, { name: 'Ghana', code: '+233' }, { name: 'Greece', code: '+30' }, { name: 'Hungary', code: '+36' },
+                    { name: 'Iceland', code: '+354' }, { name: 'Indonesia', code: '+62' }, { name: 'Iran', code: '+98' }, { name: 'Iraq', code: '+964' },
+                    { name: 'Ireland', code: '+353' }, { name: 'Israel', code: '+972' }, { name: 'Italy', code: '+39' }, { name: 'Japan', code: '+81' },
+                    { name: 'Kenya', code: '+254' }, { name: 'Kuwait', code: '+965' }, { name: 'Latvia', code: '+371' }, { name: 'Lebanon', code: '+961' },
+                    { name: 'Liberia', code: '+231' }, { name: 'Libya', code: '+218' }, { name: 'Lithuania', code: '+370' }, { name: 'Luxembourg', code: '+352' },
+                    { name: 'Malaysia', code: '+60' }, { name: 'Maldives', code: '+960' }, { name: 'Mali', code: '+223' }, { name: 'Malta', code: '+356' },
+                    { name: 'Mexico', code: '+52' }, { name: 'Monaco', code: '+377' }, { name: 'Mongolia', code: '+976' }, { name: 'Montenegro', code: '+382' },
+                    { name: 'Morocco', code: '+212' }, { name: 'Myanmar', code: '+95' }, { name: 'Nepal', code: '+977' }, { name: 'Netherlands', code: '+31' },
+                    { name: 'New Zealand', code: '+64' }, { name: 'Nigeria', code: '+234' }, { name: 'North Korea', code: '+850' }, { name: 'Norway', code: '+47' },
+                    { name: 'Oman', code: '+968' }, { name: 'Pakistan', code: '+92' }, { name: 'Panama', code: '+507' }, { name: 'Paraguay', code: '+595' },
+                    { name: 'Peru', code: '+51' }, { name: 'Philippines', code: '+63' }, { name: 'Poland', code: '+48' }, { name: 'Portugal', code: '+351' },
+                    { name: 'Qatar', code: '+974' }, { name: 'Romania', code: '+40' }, { name: 'Russia', code: '+7' }, { name: 'Saudi Arabia', code: '+966' },
+                    { name: 'Senegal', code: '+221' }, { name: 'Serbia', code: '+381' }, { name: 'Singapore', code: '+65' }, { name: 'Slovakia', code: '+421' },
+                    { name: 'Slovenia', code: '+386' }, { name: 'South Africa', code: '+27' }, { name: 'South Korea', code: '+82' }, { name: 'Spain', code: '+34' },
+                    { name: 'Sri Lanka', code: '+94' }, { name: 'Sweden', code: '+46' }, { name: 'Switzerland', code: '+41' }, { name: 'Syria', code: '+963' },
+                    { name: 'Taiwan', code: '+886' }, { name: 'Tanzania', code: '+255' }, { name: 'Thailand', code: '+66' }, { name: 'Turkey', code: '+90' },
+                    { name: 'Uganda', code: '+256' }, { name: 'Ukraine', code: '+380' }, { name: 'United Arab Emirates', code: '+971' }, { name: 'Uruguay', code: '+598' },
+                    { name: 'Venezuela', code: '+58' }, { name: 'Vietnam', code: '+84' }, { name: 'Yemen', code: '+967' }, { name: 'Zambia', code: '+260' },
+                    { name: 'Zimbabwe', code: '+263' }
+                ];
+                
+                const selects = document.querySelectorAll('.country-code');
+                selects.forEach(select => {
+                    countryCodes.forEach(country => {
+                        const option = document.createElement('option');
+                        option.value = country.code;
+                        option.textContent = `${country.name} (${country.code})`;
+                        if (country.name === 'India') {
+                            option.selected = true;
+                        }
+                        select.appendChild(option);
+                    });
+                });
+            }
+
+            setupFileUpload() {
+                const fileUploadArea = document.getElementById('fileUploadArea');
+                const fileInput = document.getElementById('fileInput');
+
+                if (!fileUploadArea || !fileInput) return;
+
+                ['dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    fileUploadArea.addEventListener(eventName, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }, false);
+                });
+                
+                fileUploadArea.addEventListener('dragover', () => fileUploadArea.classList.add('dragover'));
+                fileUploadArea.addEventListener('dragleave', () => fileUploadArea.classList.remove('dragover'));
+
+                fileUploadArea.addEventListener('drop', (e) => {
+                    fileUploadArea.classList.remove('dragover');
+                    if (e.dataTransfer.files.length > 0) {
+                        fileInput.files = e.dataTransfer.files;
+                        this.handleFileUpload(e.dataTransfer.files[0]);
+                    }
+                });
+
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        this.handleFileUpload(e.target.files[0]);
+                    }
+                });
+            }
+
+            // MODIFIED AND FIXED FUNCTION
+            handleFileUpload(file) {
+                const maxSize = 5 * 1024 * 1024; // 5MB limit
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+                const fileInput = document.getElementById('fileInput');
+
+                if (!allowedTypes.includes(file.type)) {
+                    this.showFieldError(fileInput, 'Please upload a valid image (JPG, PNG) or PDF file.');
+                    fileInput.value = ''; // Clear the invalid file
+                    return;
+                }
+
+                if (file.size > maxSize) {
+                    this.showFieldError(fileInput, 'File size must be less than 5MB.');
+                    fileInput.value = ''; // Clear the invalid file
+                    return;
+                }
+
+                const filePreview = document.getElementById('filePreview');
+                if (filePreview) {
+                    filePreview.style.display = 'block';
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        if (file.type.startsWith('image/')) {
+                            filePreview.innerHTML = `<img src="${e.target.result}" alt="Cheque Preview">`;
+                        } else {
+                            filePreview.innerHTML = `📄 ${file.name}`;
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+                this.clearFieldError(fileInput);
+            }
+
+            setupConditionalLogic() {
+                const modeOfHoldingSelect = document.querySelector('select[name="modeOfHolding"]');
+                modeOfHoldingSelect?.addEventListener('change', (e) => {
+                    this.toggleJointHolderTab(e.target.value === 'Joint');
+                });
+
+                const addNomineeCheckbox = document.querySelector('input[name="addNominee"]');
+                addNomineeCheckbox?.addEventListener('change', (e) => {
+                    this.toggleNomineeFields(e.target.checked);
+                });
+                this.toggleNomineeFields(addNomineeCheckbox?.checked);
+
+                const nomineeAddressSameCheckbox = document.querySelector('input[name="nomineeAddressSame"]');
+                nomineeAddressSameCheckbox?.addEventListener('change', (e) => {
+                    this.toggleNomineeAddress(!e.target.checked);
+                });
+                this.toggleNomineeAddress(!nomineeAddressSameCheckbox?.checked);
+
+                const jointHolderAddressSameCheckbox = document.querySelector('input[name="jointHolderAddressSame"]');
+                jointHolderAddressSameCheckbox?.addEventListener('change', (e) => {
+                    this.toggleJointHolderAddress(!e.target.checked);
+                });
+                this.toggleJointHolderAddress(!jointHolderAddressSameCheckbox?.checked);
+            }
+
+            toggleJointHolderTab(show) {
+                this.isJointHolding = show;
+                const jointTabButton = document.getElementById('tab-joint');
+                const jointTabContent = document.getElementById('joint-holder');
+
+                if (show) {
+                    jointTabButton.style.display = 'flex';
+                    this.tabs = ['personal-details', 'bank-details', 'fatca-kyc', 'nominee-details', 'joint-holder', 'payment-details'];
+                } else {
+                    jointTabButton.style.display = 'none';
+                    this.tabs = ['personal-details', 'bank-details', 'fatca-kyc', 'nominee-details', 'payment-details'];
+                }
+
+                jointTabContent.querySelectorAll('input[required], select[required]').forEach(field => {
+                    field.required = show;
+                });
+                
+                const jointHolderAddressSameCheckbox = document.querySelector('input[name="jointHolderAddressSame"]');
+                if (jointHolderAddressSameCheckbox) {
+                    this.toggleJointHolderAddress(!jointHolderAddressSameCheckbox.checked && show);
+                }
+
+                this.updateTabNumbers();
+                this.updateProgressDisplay();
+            }
+
+            toggleNomineeFields(show) {
+                const nomineeFieldsContainer = document.getElementById('nomineeFields');
+                nomineeFieldsContainer.style.display = show ? 'block' : 'none';
+
+                const mainNomineeFields = nomineeFieldsContainer.querySelectorAll('.form-grid input, .form-grid select');
+                mainNomineeFields.forEach(field => {
+                    field.required = show;
+                });
+
+                const addressCheckbox = document.querySelector('input[name="nomineeAddressSame"]');
+                if (show) {
+                    this.toggleNomineeAddress(!addressCheckbox.checked);
+                } else {
+                    this.toggleNomineeAddress(false);
+                }
+            }
+
+            toggleNomineeAddress(show) {
+                const nomineeAddressSection = document.getElementById('nomineeAddress');
+                nomineeAddressSection.style.display = show ? 'block' : 'none';
+
+                nomineeAddressSection.querySelectorAll('input, select').forEach(field => {
+                     field.required = show;
+                });
+                
+                if(!show) {
+                    this.copyInvestorAddressToNominee();
+                }
+            }
+
+            copyInvestorAddressToNominee() {
+                ['address1', 'address2', 'city', 'state', 'pincode'].forEach(f => {
+                    const investorField = document.querySelector(`[name="${f}"]`);
+                    const nomineeField = document.querySelector(`[name="nominee${f.charAt(0).toUpperCase() + f.slice(1)}"]`);
+                    if(investorField && nomineeField) nomineeField.value = investorField.value;
+                });
+            }
+            
+            toggleJointHolderAddress(show) {
+                const jointHolderAddressSection = document.getElementById('jointHolderAddress');
+                jointHolderAddressSection.style.display = show ? 'block' : 'none';
+                jointHolderAddressSection.querySelectorAll('input, select').forEach(field => {
+                     field.required = show;
+                });
+                if(!show) this.copyInvestorAddressToJointHolder();
+            }
+
+            copyInvestorAddressToJointHolder() {
+                ['address1', 'address2', 'city', 'state', 'pincode'].forEach(f => {
+                    const investorField = document.querySelector(`[name="${f}"]`);
+                    const jointHolderField = document.querySelector(`[name="jointHolder${f.charAt(0).toUpperCase() + f.slice(1)}"]`);
+                    if(investorField && jointHolderField) jointHolderField.value = investorField.value;
+                });
+            }
+
+            updateTabNumbers() {
+                const visibleTabs = Array.from(document.querySelectorAll('.tab-button')).filter(tab => tab.style.display !== 'none');
+                visibleTabs.forEach((btn, index) => {
+                    btn.querySelector('.tab-number').textContent = index + 1;
+                });
+            }
+
+            switchTab(tabIndex) {
+                if (tabIndex < 0 || tabIndex >= this.tabs.length) return;
+                
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+                const targetTabId = this.tabs[tabIndex];
+                document.getElementById(targetTabId)?.classList.add('active');
+                document.querySelector(`[data-tab="${targetTabId}"]`)?.classList.add('active');
+
+                this.currentTab = tabIndex;
+                this.updateNavigation();
+                this.updateProgress();
+
+                if (targetTabId === 'joint-holder') {
+                    const investorTaxStatus = document.querySelector('[name="taxStatus"]').value;
+                    document.querySelector('[name="jointHolderTaxStatus"]').value = investorTaxStatus;
+                }
+
+                if (this.isLastTab()) this.generateFormSummary();
+            }
+
+            previousTab() {
+                if (this.currentTab > 0) this.switchTab(this.currentTab - 1);
+            }
+
+            nextTab() {
+                if (this.validateCurrentTab()) {
+                    if (!this.isLastTab()) this.switchTab(this.currentTab + 1);
+                }
+            }
+
+            validateCurrentTab() {
+                const currentTabElement = document.getElementById(this.tabs[this.currentTab]);
+                let isValid = true;
+                let firstErrorField = null;
+
+                currentTabElement.querySelectorAll('[required]').forEach(element => {
+                    if (!this.validateField(element)) {
+                         isValid = false;
+                         if(!firstErrorField) firstErrorField = element;
+                    }
+                });
+                
+                if (!isValid && firstErrorField) {
+                    firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstErrorField.focus();
+                }
+
+                this.updateTabStatus(this.currentTab, isValid);
+                return isValid;
+            }
+
+            validateField(field) {
+                const value = field.value?.trim() || '';
+                let isValid = true;
+                let errorMessage = '';
+
+                if (field.hasAttribute('required') && !value) {
+                    isValid = false;
+                    errorMessage = 'This field is required';
+                } else if (value) {
+                    const validations = {
+                        panNumber: { regex: /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, message: 'Invalid PAN format.' },
+                        aadhaarNumber: { regex: /^\d{12}$/, message: 'Invalid Aadhaar format.' },
+                        email: { regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email address.' },
+                        mobile: { regex: /^\d{10}$/, message: 'Invalid 10-digit mobile number.' },
+                        pincode: { regex: /^\d{6}$/, message: 'Invalid 6-digit pincode.' },
+                        ifscCode: { regex: /^[A-Z]{4}0[A-Z0-9]{6}$/, message: 'Invalid IFSC code.' },
+                    };
+                    
+                    for(const key in validations){
+                         if(field.name.toLowerCase().includes(key.toLowerCase()) && field.type !== 'select-one'){
+                             const cleanValue = field.name.includes('aadhaar') ? value.replace(/\s/g, '') : value;
+                             if (!validations[key].regex.test(cleanValue.toUpperCase())) {
+                                isValid = false;
+                                errorMessage = validations[key].message;
+                            }
+                        }
+                    }
+                }
+
+                if (!isValid) this.showFieldError(field, errorMessage);
+                else this.clearFieldError(field);
+                
+                return isValid;
+            }
+
+            showFieldError(field, message) {
+                field.classList.add('invalid');
+                let errorDiv;
+                if (field.parentElement.classList.contains('mobile-input-group')) {
+                    errorDiv = field.parentElement.parentElement.querySelector('.error-message');
+                } else {
+                    errorDiv = field.parentElement.querySelector('.error-message');
+                }
+                if (errorDiv) {
+                    errorDiv.textContent = message;
+                }
+            }
+
+            clearFieldError(field) {
+                field.classList.remove('invalid');
+                let errorDiv;
+                if (field.parentElement.classList.contains('mobile-input-group')) {
+                    errorDiv = field.parentElement.parentElement.querySelector('.error-message');
+                } else {
+                    errorDiv = field.parentElement.querySelector('.error-message');
+                }
+                if (errorDiv) {
+                    errorDiv.textContent = '';
+                }
+            }
+
+            updateNavigation() {
+                document.getElementById('prevBtn').style.display = this.currentTab > 0 ? 'inline-flex' : 'none';
+                document.getElementById('nextBtn').style.display = this.isLastTab() ? 'none' : 'inline-flex';
+                document.getElementById('submitBtn').style.display = this.isLastTab() ? 'inline-flex' : 'none';
+            }
+
+            isLastTab() {
+                return this.currentTab === this.tabs.length - 1;
+            }
+
+            updateProgress() {
+                const progress = ((this.currentTab + 1) / this.tabs.length) * 100;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+                document.getElementById('progressText').textContent = `Step ${this.currentTab + 1} of ${this.tabs.length} - ${Math.round(progress)}% Complete`;
+            }
+
+            updateProgressDisplay() { this.updateProgress(); }
+
+            updateTabStatus(tabIndex, isValid) {
+                 const tabButton = document.querySelector(`[data-tab="${this.tabs[tabIndex]}"]`);
+                 if(tabButton) tabButton.classList.toggle('completed', isValid);
+            }
+
+            async gatherFormData() {
+                const form = document.getElementById('onboardingForm');
+                const data = new FormData(form);
+                const formDataObj = Object.fromEntries(data.entries());
+                
+                formDataObj.topUpSip = document.querySelector('[name="topUpSip"]').checked ? 'Yes' : 'No';
+                
+                formDataObj.mobile = `${formDataObj.mobileCountryCode}${formDataObj.mobile}`;
+                formDataObj.nomineeMobile = `${formDataObj.nomineeMobileCountryCode}${formDataObj.nomineeMobile}`;
+                if (this.isJointHolding) {
+                    formDataObj.jointHolderMobile = `${formDataObj.jointHolderMobileCountryCode}${formDataObj.jointHolderMobile}`;
+                }
+                delete formDataObj.mobileCountryCode;
+                delete formDataObj.nomineeMobileCountryCode;
+                delete formDataObj.jointHolderMobileCountryCode;
+
+                const fileInput = document.getElementById('fileInput');
+                if (fileInput.files[0]) {
+                    formDataObj.cancelledCheque = await this.toBase64(fileInput.files[0]);
+                } else {
+                    formDataObj.cancelledCheque = '';
+                }
+                
+                this.formData = formDataObj;
+            }
+            
+            toBase64 = file => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+
+            generateFormSummary() {
+                this.gatherFormData().then(() => {
+                    const summaryContent = document.getElementById('summaryContent');
+                    let summaryHTML = '';
+                    const fieldLabels = {
+                        investorName: 'Investor Name', mothersName: "Mother's Name", dateOfBirth: 'Date of Birth',
+                        gender: 'Gender', panNumber: 'PAN Number', email: 'Email', mobile: 'Mobile',
+                        modeOfHolding: 'Mode of Holding', bankName: 'Bank Name', accountNumber: 'Account Number',
+                        ifscCode: 'IFSC Code', occupation: 'Occupation', sourceOfIncome: 'Source of Income',
+                        grossAnnualIncome: 'Gross Annual Income', paymentMode: 'Payment Mode', sipPreference: 'SIP Preference',
+                        topUpSip: 'Top-Up SIP Interest', nomineeFullName: 'Nominee Name', relationshipWithInvestor: 'Nominee Relationship',
+                        jointHolderName: 'Joint Holder Name', jointHolderPan: 'Joint Holder PAN'
+                    };
+
+                    for (const key in this.formData) {
+                        if (fieldLabels[key] && this.formData[key]) {
+                            summaryHTML += `<div class="summary-item"><span class="summary-label">${fieldLabels[key]}:</span> <span class="summary-value">${this.formData[key]}</span></div>`;
+                        }
+                    }
+                    summaryContent.innerHTML = summaryHTML;
+                });
+            }
+
+            async submitForm(e) {
+                e.preventDefault();
+                const errorDiv = document.getElementById('form-actions-error');
+                errorDiv.textContent = '';
+
+                if (!this.validateCurrentTab()) {
+                    errorDiv.textContent = 'Please review the form and correct any highlighted errors before submitting.';
+                    return;
+                }
+
+                await this.gatherFormData();
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+
+                try {
+                    const response = await fetch(this.backendUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ data: this.formData })
+                    });
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(`Server responded with status ${response.status}: ${errorText}`);
+                    }
+                    
+                    const result = await response.json();
+                    if (!result.success) {
+                        throw new Error(result.message || 'The server reported an error.');
+                    }
+
+                    this.showSuccessModal('MF' + Date.now().toString().slice(-8));
+
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    errorDiv.textContent = 'Submission Failed. Please check the console for details and try again.';
+                } finally {
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                }
+            }
+
+            showSuccessModal(referenceNumber) {
+                document.getElementById('referenceNumber').textContent = referenceNumber;
+                document.getElementById('successModal').classList.remove('hidden');
+            }
+
+            fillWithDummyData() {
+                console.log('Filling form with dummy data...');
+                const data = {
+                    // Personal Details
+                    investorName: 'Rahul Sharma',
+                    mothersName: 'Sunita Sharma',
+                    dateOfBirth: '1990-05-15',
+                    gender: 'Male',
+                    panNumber: 'ABCDE1234F',
+                    aadhaarNumber: '123456789012',
+                    placeOfBirth: 'Mumbai, Maharashtra',
+                    weddingDate: '2018-11-22',
+                    email: 'rahul.sharma@example.com',
+                    emailBelongsTo: 'Self',
+                    mobileCountryCode: '+91',
+                    mobile: '9876543210',
+                    mobileBelongsTo: 'Self',
+                    taxStatus: 'Individual',
+                    modeOfHolding: 'Joint', // Set to Joint to test the joint holder tab
+                    // Address
+                    address1: '123, Marine Drive',
+                    address2: 'Opposite Wankhede Stadium',
+                    address3: 'Churchgate',
+                    city: 'Mumbai',
+                    state: 'Maharashtra',
+                    pincode: '400020',
+                    country: 'India',
+                    // Bank Details
+                    bankName: 'State Bank of India',
+                    accountNumber: '12345678901',
+                    ifscCode: 'SBIN0000123',
+                    micrCode: '400002001',
+                    // FATCA/KYC
+                    occupation: 'Private Service',
+                    sourceOfIncome: 'Salary',
+                    grossAnnualIncome: '10-25 Lacs',
+                    netWorth: '5000000',
+                    netWorthDate: '2023-01-01',
+                    selectPep: 'Not a PEP',
+                    addressType: 'Residential',
+                    countryOfBirth: 'India',
+                    placeOfBirthKyc: 'Mumbai',
+                    taxResidentOtherCountry: 'No',
+                    // Nominee Details
+                    addNominee: true,
+                    nomineeFullName: 'Priya Sharma',
+                    nomineeDob: '1992-08-20',
+                    nomineePan: 'FGHIJ5678K',
+                    nomineeAadhaar: '987654321098',
+                    relationshipWithInvestor: 'Spouse',
+                    nomineeMobileCountryCode: '+91',
+                    nomineeMobile: '9876543211',
+                    nomineeEmail: 'priya.sharma@example.com',
+                    nomineeAddressSame: false, // Test the separate address
+                    nomineeAddress1: '456, Linking Road',
+                    nomineeCity: 'Mumbai',
+                    nomineeState: 'Maharashtra',
+                    nomineePincode: '400050',
+                    // Joint Holder
+                    jointHolderName: 'Anjali Sharma',
+                    jointHolderMothersName: 'Rekha Sharma',
+                    jointHolderPan: 'KLMNO9012L',
+                    jointHolderAadhaar: '210987654321',
+                    jointHolderDob: '1965-03-10',
+                    jointHolderRelationship: 'Mother',
+                    jointHolderEmail: 'anjali.sharma@example.com',
+                    jointHolderEmailBelongsTo: 'Self',
+                    jointHolderMobileCountryCode: '+91',
+                    jointHolderMobile: '9876543212',
+                    jointHolderMobileBelongsTo: 'Self',
+                    jointHolderTaxStatus: 'Individual',
+                    jointHolderAddressSame: true,
+                    // Payment Details
+                    paymentMode: 'Net Banking',
+                    sipPreference: 'Monthly',
+                    topUpSip: true,
+                };
+
+                for (const name in data) {
+                    const value = data[name];
+                    const element = document.querySelector(`[name="${name}"]`);
+                    if (element) {
+                        if (element.type === 'radio') {
+                            const radioToSelect = document.querySelector(`[name="${name}"][value="${value}"]`);
+                            if (radioToSelect) {
+                                radioToSelect.checked = true;
+                                radioToSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        } else if (element.type === 'checkbox') {
+                            element.checked = value;
+                            element.dispatchEvent(new Event('change', { bubbles: true }));
+                        } else {
+                            element.value = value;
+                            element.dispatchEvent(new Event('change', { bubbles: true }));
+                        }
+                    }
+                }
+                
+                const filePreview = document.getElementById('filePreview');
+                if (filePreview) {
+                    filePreview.style.display = 'block';
+                    filePreview.innerHTML = `📄 dummy_cheque.pdf`;
+                    this.clearFieldError(document.getElementById('fileInput'));
+                }
+                
+                alert('Form has been filled with dummy data.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.onboardingApp = new OnboardingApp();
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
